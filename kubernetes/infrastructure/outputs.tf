@@ -1,4 +1,4 @@
-output "control_plane_ips" {
+output "controlplane_ips" {
   value = [for controller in var.taloscluster-controllers : split("/", controller.initialization.ip_config.ipv4.address_cidr)[0]]
 }
 
