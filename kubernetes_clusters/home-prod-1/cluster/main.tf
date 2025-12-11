@@ -1,5 +1,5 @@
 module "talos_cluster_bootstrap" {
-  source = "../../modules/talos-cluster-bootstrap"
+  source = "../../../modules/talos-cluster-bootstrap"
 
   cluster          = var.cluster
   controlplane_ips = var.controlplane_ips
@@ -7,7 +7,7 @@ module "talos_cluster_bootstrap" {
 }
 
 module "github_repository_setup" {
-  source = "../../modules/github-repository"
+  source = "../../../modules/github-repository"
 
   github_sensitive = {
     access_token = var.gitops_sensitive.repository_access_token
@@ -20,7 +20,7 @@ module "github_repository_setup" {
 }
 
 module "flux_bootstrap" {
-  source                       = "../../modules/flux-bootstrap"
+  source                       = "../../../modules/flux-bootstrap"
   cluster                      = var.cluster
   cluster_client_configuration = local.cluster_client_configuration
   git = {
